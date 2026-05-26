@@ -1,0 +1,16 @@
+[Unit]
+Description=Show Raspberry Pi IP address on I2C OLED
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/oled-ip-display/oled_ip_display.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Common overrides:
+# Environment=OLED_I2C_ADDR=0x3c OLED_DRIVER=ssd1306 OLED_WIDTH=128 OLED_HEIGHT=64
+
+[Install]
+WantedBy=multi-user.target
